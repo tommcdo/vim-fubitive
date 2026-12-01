@@ -38,8 +38,7 @@ function! s:bitbucket_url(opts, ...) abort
   if is_cloud
     " Strip ssh. from browser URL
     let repo = substitute(repo, '^ssh\.', '', '')
-  endif
-  if !is_cloud
+  else
     let project = matchstr(repo, '\zs\([^/]*\)\ze/[^/]*$')
     let repo = matchstr(repo, '/\zs\([^/]*\)$')
   endif
